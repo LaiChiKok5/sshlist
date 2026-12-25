@@ -1,22 +1,23 @@
 # sshlist
 
-轻量级 SSH 服务器终端管理小工具，附带配套 skill。基于 Python 标准库，读写 `~/.ssh/config`，支持 Linux 和 macOS（Python >= 3.7）。
+English | [简体中文](./README.zh-CN.md)
 
-![sshlist demo](./assets/demo.gif)
+A lightweight terminal TUI manager for `~/.ssh/config`, with a companion Agent Skill. Zero external dependencies, powered by the Python standard library. Supports Linux and macOS (Python >= 3.7).
 
-## 安装
+![sshlist demo](./assets/demo-en.gif)
+
+## Install
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LaiChiKok5/sshlist/main/install.sh | bash
 ```
 
-## 使用
+## Usage
 
 ```bash
 sshlist
 ```
 
-
 ## Agent Skill
 
-直接导入即可
+Import directly from this repository (`skills/sshlist/`).

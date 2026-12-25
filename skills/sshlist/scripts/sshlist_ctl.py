@@ -25,6 +25,134 @@ DIRECTIVE_RE = re.compile(r"^\s*([A-Za-z][A-Za-z0-9]*)(?:\s*=\s*|\s+)(.+?)\s*$")
 
 SORT_MODES = ("recent", "config", "name")
 
+I18N = {
+    "zh": {
+        "time.just_now": "刚刚",
+        "time.min_ago": "{n}m前",
+        "time.hour_ago": "{n}h前",
+        "time.day_ago": "{n}d前",
+        "err.prefix": "错误: {message}",
+        "err.alias_empty": "别名不能为空",
+        "err.alias_invalid": "别名不能包含空格或通配符 (* ? !)",
+        "err.alias_exists": "别名已存在: {alias}",
+        "err.host_empty": "主机地址不能为空",
+        "err.host_space": "主机地址不能包含空格",
+        "err.port_nan": "端口必须是 1-65535 的数字",
+        "err.port_range": "端口范围必须是 1-65535",
+        "err.not_found_after_add": "添加后未找到服务器: {alias}",
+        "err.not_found_after_update": "更新后未找到服务器: {alias}",
+        "err.no_match": "未找到匹配的服务器: {query}",
+        "err.not_found": "未找到服务器: {alias}",
+        "err.include_update": "服务器 {alias} 来自 Include 文件 {source}，请使用 --config {source} 修改",
+        "err.include_remove": "服务器 {alias} 来自 Include 文件 {source}，请使用 --config {source} 删除",
+        "err.unknown_alias": "未知服务器别名: {alias}（请先通过 list 确认别名）",
+        "err.missing_cmd": "缺少要执行的远程命令",
+        "err.no_ssh": "未找到 ssh 命令",
+        "err.exec_timeout": "远程命令执行超时 ({timeout}s)",
+        "err.inspect_timeout": "服务器巡检超时 ({timeout}s)",
+        "err.ssh_exit": "ssh 退出码 {code}",
+        "err.inspect_failed": "巡检 {alias} 失败: {detail}",
+        "list.empty": "暂无匹配的服务器配置",
+        "col.alias": "别名",
+        "col.target": "目标地址",
+        "col.last_used": "最近连接",
+        "col.desc": "备注",
+        "get.summary": "别名: {alias}  目标: {target}  最近连接: {last_used}",
+        "get.desc": "  备注: {val}",
+        "get.key": "  密钥: {val}",
+        "get.proxy": "  跳板: {val}",
+        "get.source": "  来源: {source} ({mode})",
+        "get.editable": "可编辑",
+        "get.readonly": "Include 只读",
+        "msg.added": "已添加服务器: {alias} ({target})",
+        "msg.updated": "已更新服务器: {alias} ({target})",
+        "msg.removed": "已删除服务器: {alias}",
+        "inspect.title": "=== 巡检结果: {alias} ({target}) ===",
+        "inspect.desc": "备注: {desc}",
+        "inspect.host": "主机名",
+        "inspect.os": "系统",
+        "inspect.kernel": "内核",
+        "inspect.uptime": "运行与负载",
+        "inspect.cpu": "CPU 核数",
+        "inspect.mem": "内存",
+        "inspect.disk": "磁盘",
+        "inspect.docker": "Docker 容器",
+        "inspect.systemd_failed": "异常 Systemd 服务",
+    },
+    "en": {
+        "time.just_now": "just now",
+        "time.min_ago": "{n}m ago",
+        "time.hour_ago": "{n}h ago",
+        "time.day_ago": "{n}d ago",
+        "err.prefix": "Error: {message}",
+        "err.alias_empty": "Alias cannot be empty",
+        "err.alias_invalid": "Alias cannot contain spaces or wildcards (* ? !)",
+        "err.alias_exists": "Alias already exists: {alias}",
+        "err.host_empty": "HostName cannot be empty",
+        "err.host_space": "HostName cannot contain spaces",
+        "err.port_nan": "Port must be a number between 1 and 65535",
+        "err.port_range": "Port must be between 1 and 65535",
+        "err.not_found_after_add": "Host not found after add: {alias}",
+        "err.not_found_after_update": "Host not found after update: {alias}",
+        "err.no_match": "No matching host found: {query}",
+        "err.not_found": "Host not found: {alias}",
+        "err.include_update": "Host {alias} comes from Include file {source}; pass --config {source} to update",
+        "err.include_remove": "Host {alias} comes from Include file {source}; pass --config {source} to remove",
+        "err.unknown_alias": "Unknown host alias: {alias} (run list to verify available aliases)",
+        "err.missing_cmd": "Missing remote command to execute",
+        "err.no_ssh": "ssh command not found",
+        "err.exec_timeout": "Remote command timed out ({timeout}s)",
+        "err.inspect_timeout": "Host inspection timed out ({timeout}s)",
+        "err.ssh_exit": "ssh exit code {code}",
+        "err.inspect_failed": "Failed to inspect {alias}: {detail}",
+        "list.empty": "No matching hosts found",
+        "col.alias": "Alias",
+        "col.target": "Target",
+        "col.last_used": "Last Used",
+        "col.desc": "Description",
+        "get.summary": "Alias: {alias}  Target: {target}  Last Used: {last_used}",
+        "get.desc": "  Description: {val}",
+        "get.key": "  IdentityFile: {val}",
+        "get.proxy": "  ProxyJump: {val}",
+        "get.source": "  Source: {source} ({mode})",
+        "get.editable": "editable",
+        "get.readonly": "Include read-only",
+        "msg.added": "Added host: {alias} ({target})",
+        "msg.updated": "Updated host: {alias} ({target})",
+        "msg.removed": "Removed host: {alias}",
+        "inspect.title": "=== Inspect: {alias} ({target}) ===",
+        "inspect.desc": "Description: {desc}",
+        "inspect.host": "Hostname",
+        "inspect.os": "OS",
+        "inspect.kernel": "Kernel",
+        "inspect.uptime": "Uptime & Load",
+        "inspect.cpu": "CPU Cores",
+        "inspect.mem": "Memory",
+        "inspect.disk": "Disk",
+        "inspect.docker": "Docker Containers",
+        "inspect.systemd_failed": "Failed Systemd Units",
+    },
+}
+
+
+def detect_lang() -> str:
+    override = os.environ.get("SSHLIST_LANG", "").strip().lower()
+    if override.startswith("zh"):
+        return "zh"
+    if override.startswith("en"):
+        return "en"
+    for var in ("LC_ALL", "LC_MESSAGES", "LANG", "LANGUAGE"):
+        val = os.environ.get(var, "").strip().lower()
+        if val and val not in ("c", "posix"):
+            return "zh" if val.startswith("zh") else "en"
+    return "en"
+
+
+def t(key: str, **kwargs) -> str:
+    lang = detect_lang()
+    template = I18N.get(lang, I18N["en"]).get(key, I18N["en"].get(key, key))
+    return template.format(**kwargs) if kwargs else template
+
 INSPECT_SCRIPT = (
     "printf '===HOST===\\n'; hostname 2>/dev/null || uname -n; "
     "printf '===KERNEL===\\n'; uname -srm 2>/dev/null; "
@@ -114,13 +242,13 @@ def format_last_used(ts: Optional[float], now: Optional[float] = None) -> str:
     cur = time.time() if now is None else now
     delta = max(0.0, cur - ts)
     if delta < 60:
-        return "刚刚"
+        return t("time.just_now")
     if delta < 3600:
-        return f"{int(delta // 60)}m前"
+        return t("time.min_ago", n=int(delta // 60))
     if delta < 86400:
-        return f"{int(delta // 3600)}h前"
+        return t("time.hour_ago", n=int(delta // 3600))
     if delta < 30 * 86400:
-        return f"{int(delta // 86400)}d前"
+        return t("time.day_ago", n=int(delta // 86400))
     return datetime.datetime.fromtimestamp(ts).strftime("%Y-%m-%d")
 
 
@@ -509,21 +637,21 @@ class SSHConfigManager:
         desc = desc.replace("\r", "").replace("\n", "").strip()
 
         if not alias:
-            raise ValueError("别名不能为空")
+            raise ValueError(t("err.alias_empty"))
         if any(ch.isspace() for ch in alias) or any(ch in alias for ch in "*?!"):
-            raise ValueError("别名不能包含空格或通配符 (* ? !)")
+            raise ValueError(t("err.alias_invalid"))
         for host in self.all_hosts:
             if host.alias != exclude_alias and host.alias == alias:
-                raise ValueError(f"别名已存在: {alias}")
+                raise ValueError(t("err.alias_exists", alias=alias))
         if not hostname:
-            raise ValueError("主机地址不能为空")
+            raise ValueError(t("err.host_empty"))
         if any(ch.isspace() for ch in hostname):
-            raise ValueError("主机地址不能包含空格")
+            raise ValueError(t("err.host_space"))
         if not port.isdigit():
-            raise ValueError("端口必须是 1-65535 的数字")
+            raise ValueError(t("err.port_nan"))
         port_num = int(port)
         if port_num < 1 or port_num > 65535:
-            raise ValueError("端口范围必须是 1-65535")
+            raise ValueError(t("err.port_range"))
 
         return alias, hostname, user, str(port_num), identity_file, desc
 
@@ -617,7 +745,7 @@ class SSHConfigManager:
         self.load()
         entry = self.find_editable_by_alias(alias)
         if entry is None:
-            raise RuntimeError(f"添加后未找到服务器: {alias}")
+            raise RuntimeError(t("err.not_found_after_add", alias=alias))
         return entry, backup_path
 
     def update_host(
@@ -729,7 +857,7 @@ class SSHConfigManager:
         self.load()
         entry = self.find_editable_by_alias(alias)
         if entry is None:
-            raise RuntimeError(f"更新后未找到服务器: {alias}")
+            raise RuntimeError(t("err.not_found_after_update", alias=alias))
         return entry, backup_path
 
     def delete_host(self, host: HostEntry) -> Optional[str]:
@@ -821,7 +949,7 @@ def emit_error(message: str, as_json: bool, code: int = 1) -> int:
     if as_json:
         print(json.dumps({"ok": False, "error": message}, ensure_ascii=False, indent=2))
     else:
-        print(f"错误: {message}", file=sys.stderr)
+        print(t("err.prefix", message=message), file=sys.stderr)
     return code
 
 
@@ -839,15 +967,16 @@ def cmd_list(args, cfg: SSHConfigManager, state: StateManager) -> int:
         print(json.dumps(payload, ensure_ascii=False, indent=2))
         return 0
     if not hosts:
-        print("暂无匹配的服务器配置")
+        print(t("list.empty"))
         return 0
     header = (
-        pad_to_width("别名", 18)
+        pad_to_width(t("col.alias"), 18)
         + "  "
-        + pad_to_width("目标地址", 28)
+        + pad_to_width(t("col.target"), 28)
         + "  "
-        + pad_to_width("最近连接", 10)
-        + "  备注"
+        + pad_to_width(t("col.last_used"), 10)
+        + "  "
+        + t("col.desc")
     )
     print(header)
     print("-" * 78)
@@ -873,7 +1002,7 @@ def cmd_get(args, cfg: SSHConfigManager, state: StateManager) -> int:
     exact = cfg.find_by_alias(args.query)
     matches = [exact] if exact else filter_hosts(state.sort_hosts(cfg.all_hosts), args.query)
     if not matches:
-        return emit_error(f"未找到匹配的服务器: {args.query}", args.json)
+        return emit_error(t("err.no_match", query=args.query), args.json)
     now = time.time()
     enriched = []
     for h in matches[:10]:
@@ -892,15 +1021,23 @@ def cmd_get(args, cfg: SSHConfigManager, state: StateManager) -> int:
         )
         return 0
     for item in enriched:
-        print(f"别名: {item['alias']}  目标: {item['target']}  最近连接: {item['last_used_human']}")
+        print(
+            t(
+                "get.summary",
+                alias=item["alias"],
+                target=item["target"],
+                last_used=item["last_used_human"],
+            )
+        )
         if item["desc"]:
-            print(f"  备注: {item['desc']}")
+            print(t("get.desc", val=item["desc"]))
         if item["identity_file"]:
-            print(f"  密钥: {item['identity_file']}")
+            print(t("get.key", val=item["identity_file"]))
         eff = item.get("effective", {})
         if eff.get("proxyjump") and eff["proxyjump"] != "none":
-            print(f"  跳板: {eff['proxyjump']}")
-        print(f"  来源: {item['source']} ({'可编辑' if item['editable'] else 'Include 只读'})")
+            print(t("get.proxy", val=eff["proxyjump"]))
+        mode = t("get.editable") if item["editable"] else t("get.readonly")
+        print(t("get.source", source=item["source"], mode=mode))
     return 0
 
 
@@ -931,7 +1068,7 @@ def cmd_add(args, cfg: SSHConfigManager, state: StateManager) -> int:
             )
         )
     else:
-        print(f"已添加服务器: {entry.alias} ({entry.target_display()})")
+        print(t("msg.added", alias=entry.alias, target=entry.target_display()))
     return 0
 
 
@@ -941,10 +1078,10 @@ def cmd_update(args, cfg: SSHConfigManager, state: StateManager) -> int:
         other = cfg.find_by_alias(args.alias)
         if other is not None and not other.editable:
             return emit_error(
-                f"服务器 {args.alias} 来自 Include 文件 {other.source}，请使用 --config {other.source} 修改",
+                t("err.include_update", alias=args.alias, source=other.source),
                 args.json,
             )
-        return emit_error(f"未找到服务器: {args.alias}", args.json)
+        return emit_error(t("err.not_found", alias=args.alias), args.json)
 
     new_alias = args.new_alias if args.new_alias is not None else target.alias
     new_hostname = args.hostname if args.hostname is not None else target.hostname
@@ -999,7 +1136,7 @@ def cmd_update(args, cfg: SSHConfigManager, state: StateManager) -> int:
             )
         )
     else:
-        print(f"已更新服务器: {updated.alias} ({updated.target_display()})")
+        print(t("msg.updated", alias=updated.alias, target=updated.target_display()))
     return 0
 
 
@@ -1009,10 +1146,10 @@ def cmd_remove(args, cfg: SSHConfigManager, state: StateManager) -> int:
         other = cfg.find_by_alias(args.alias)
         if other is not None and not other.editable:
             return emit_error(
-                f"服务器 {args.alias} 来自 Include 文件 {other.source}，请使用 --config {other.source} 删除",
+                t("err.include_remove", alias=args.alias, source=other.source),
                 args.json,
             )
-        return emit_error(f"未找到服务器: {args.alias}", args.json)
+        return emit_error(t("err.not_found", alias=args.alias), args.json)
     try:
         backup = cfg.delete_host(target)
         state.remove_alias(target.alias)
@@ -1032,7 +1169,7 @@ def cmd_remove(args, cfg: SSHConfigManager, state: StateManager) -> int:
             )
         )
     else:
-        print(f"已删除服务器: {target.alias}")
+        print(t("msg.removed", alias=target.alias))
     return 0
 
 
@@ -1065,18 +1202,18 @@ def run_remote_ssh(
 def cmd_exec(args, cfg: SSHConfigManager, state: StateManager) -> int:
     target = cfg.find_by_alias(args.alias)
     if target is None:
-        return emit_error(f"未知服务器别名: {args.alias}（请先通过 list 确认别名）", args.json)
+        return emit_error(t("err.unknown_alias", alias=args.alias), args.json)
     remote_cmd = list(args.command)
     if remote_cmd and remote_cmd[0] == "--":
         remote_cmd = remote_cmd[1:]
     if not remote_cmd:
-        return emit_error("缺少要执行的远程命令", args.json)
+        return emit_error(t("err.missing_cmd"), args.json)
     try:
         proc = run_remote_ssh(cfg.config_path, target.alias, remote_cmd, args.timeout)
     except FileNotFoundError:
-        return emit_error("未找到 ssh 命令", args.json, code=127)
+        return emit_error(t("err.no_ssh"), args.json, code=127)
     except subprocess.TimeoutExpired:
-        return emit_error(f"远程命令执行超时 ({args.timeout}s)", args.json, code=124)
+        return emit_error(t("err.exec_timeout", timeout=args.timeout), args.json, code=124)
 
     if proc.returncode != 255 and not args.no_record:
         state.record_use(target.alias)
@@ -1107,20 +1244,24 @@ def cmd_exec(args, cfg: SSHConfigManager, state: StateManager) -> int:
 def cmd_inspect(args, cfg: SSHConfigManager, state: StateManager) -> int:
     target = cfg.find_by_alias(args.alias)
     if target is None:
-        return emit_error(f"未知服务器别名: {args.alias}（请先通过 list 确认别名）", args.json)
+        return emit_error(t("err.unknown_alias", alias=args.alias), args.json)
     try:
         proc = run_remote_ssh(cfg.config_path, target.alias, [INSPECT_SCRIPT], args.timeout)
     except FileNotFoundError:
-        return emit_error("未找到 ssh 命令", args.json, code=127)
+        return emit_error(t("err.no_ssh"), args.json, code=127)
     except subprocess.TimeoutExpired:
-        return emit_error(f"服务器巡检超时 ({args.timeout}s)", args.json, code=124)
+        return emit_error(t("err.inspect_timeout", timeout=args.timeout), args.json, code=124)
 
     if proc.returncode != 255:
         state.record_use(target.alias)
 
     if proc.returncode != 0:
-        err_detail = (proc.stderr or proc.stdout).strip() or f"ssh 退出码 {proc.returncode}"
-        return emit_error(f"巡检 {target.alias} 失败: {err_detail}", args.json, code=proc.returncode)
+        err_detail = (proc.stderr or proc.stdout).strip() or t("err.ssh_exit", code=proc.returncode)
+        return emit_error(
+            t("err.inspect_failed", alias=target.alias, detail=err_detail),
+            args.json,
+            code=proc.returncode,
+        )
 
     sections = parse_inspect_output(proc.stdout)
     if args.json:
@@ -1139,19 +1280,19 @@ def cmd_inspect(args, cfg: SSHConfigManager, state: StateManager) -> int:
         )
         return 0
 
-    print(f"=== 巡检结果: {target.alias} ({target.target_display()}) ===")
+    print(t("inspect.title", alias=target.alias, target=target.target_display()))
     if target.desc:
-        print(f"备注: {target.desc}")
+        print(t("inspect.desc", desc=target.desc))
     labels = [
-        ("host", "主机名"),
-        ("os", "系统"),
-        ("kernel", "内核"),
-        ("uptime", "运行与负载"),
-        ("cpu", "CPU 核数"),
-        ("mem", "内存"),
-        ("disk", "磁盘"),
-        ("docker", "Docker 容器"),
-        ("systemd_failed", "异常 Systemd 服务"),
+        ("host", t("inspect.host")),
+        ("os", t("inspect.os")),
+        ("kernel", t("inspect.kernel")),
+        ("uptime", t("inspect.uptime")),
+        ("cpu", t("inspect.cpu")),
+        ("mem", t("inspect.mem")),
+        ("disk", t("inspect.disk")),
+        ("docker", t("inspect.docker")),
+        ("systemd_failed", t("inspect.systemd_failed")),
     ]
     for key, title in labels:
         val = sections.get(key, "")

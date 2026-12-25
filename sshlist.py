@@ -26,11 +26,148 @@ DESC_RE = re.compile(r"^\s*#\s*desc:\s*(.*?)\s*$", re.IGNORECASE)
 DIRECTIVE_RE = re.compile(r"^\s*([A-Za-z][A-Za-z0-9]*)(?:\s*=\s*|\s+)(.+?)\s*$")
 
 SORT_MODES = ("recent", "config", "name")
-SORT_LABELS = {
-    "recent": "最近使用",
-    "config": "配置顺序",
-    "name": "名称 A-Z",
+
+I18N = {
+    "zh": {
+        "sort.recent": "最近使用",
+        "sort.config": "配置顺序",
+        "sort.name": "名称 A-Z",
+        "time.just_now": "刚刚",
+        "time.min_ago": "{n}m前",
+        "time.hour_ago": "{n}h前",
+        "time.day_ago": "{n}d前",
+        "err.alias_empty": "别名不能为空",
+        "err.alias_invalid": "别名不能包含空格或通配符 (* ? !)",
+        "err.alias_exists": "别名已存在: {alias}",
+        "err.host_empty": "主机地址不能为空",
+        "err.host_space": "主机地址不能包含空格",
+        "err.port_nan": "端口必须是 1-65535 的数字",
+        "err.port_range": "端口范围必须是 1-65535",
+        "err.invalid_args": "参数无效",
+        "form.edit_title": " 编辑服务器: {alias} ",
+        "form.add_title": " 添加新服务器 ",
+        "form.alias": "别名 (Host) *",
+        "form.hostname": "主机 (HostName) *",
+        "form.user": "用户 (User)",
+        "form.port": "端口 (Port)",
+        "form.identity": "密钥 (IdentityFile)",
+        "form.desc": "备注 (Description)",
+        "form.help": "[Tab/↑/↓] 切换字段  [Enter] 保存  [Esc] 取消",
+        "del.title": " 删除确认 ",
+        "del.msg1": '确认删除服务器 "{alias}" ({target}) 吗？',
+        "del.msg2": "修改前会自动备份原配置文件",
+        "del.cancel": "[ 取消 (n/Esc) ]",
+        "del.confirm": "[ 确认删除 (y) ]",
+        "header.count_all": "共 {total} 台",
+        "header.count_filtered": "{shown}/{total} 台",
+        "header.sort": "排序: {mode}",
+        "search.prefix": " 搜索 (/): ",
+        "search.clear_hint": "{query}  (Esc 清除)",
+        "search.placeholder": "按 / 输入关键词过滤别名、地址、用户或备注",
+        "col.alias": "别名",
+        "col.target": "目标地址",
+        "col.last_used": "最近连接",
+        "col.desc": "备注",
+        "empty.none": "暂无服务器配置，按 [a] 添加第一台服务器",
+        "empty.no_match": "未找到匹配的服务器，按 [Esc] 清除搜索",
+        "info.key": "密钥: {val}",
+        "info.desc": "备注: {val}",
+        "footer.search": " [Enter] 连接选中  [↑/↓] 选择  [Tab] 完成筛选  [Esc] 清除搜索 ",
+        "footer.normal": " [↑/↓] 选择  [Enter] 连接  [a] 添加  [e] 编辑  [d] 删除  [/] 搜索  [s] 排序  [q] 退出 ",
+        "status.sort": "排序已切换为: {mode}",
+        "status.added": "已添加服务器: {alias}",
+        "status.add_failed": "添加失败: {err}",
+        "status.updated": "已更新服务器: {alias}",
+        "status.update_failed": "更新失败: {err}",
+        "status.deleted": "已删除服务器: {alias}",
+        "status.delete_failed": "删除失败: {err}",
+        "cli.desc": "交互式 SSH 服务器 TUI 列表管理器",
+        "cli.config_help": "SSH 配置文件路径",
+        "cli.connecting": "正在连接 {alias} ...",
+        "cli.no_ssh": "错误: 未找到 ssh 命令，请先安装 OpenSSH 客户端",
+    },
+    "en": {
+        "sort.recent": "Recent",
+        "sort.config": "Config order",
+        "sort.name": "Name A-Z",
+        "time.just_now": "just now",
+        "time.min_ago": "{n}m ago",
+        "time.hour_ago": "{n}h ago",
+        "time.day_ago": "{n}d ago",
+        "err.alias_empty": "Alias cannot be empty",
+        "err.alias_invalid": "Alias cannot contain spaces or wildcards (* ? !)",
+        "err.alias_exists": "Alias already exists: {alias}",
+        "err.host_empty": "HostName cannot be empty",
+        "err.host_space": "HostName cannot contain spaces",
+        "err.port_nan": "Port must be a number between 1 and 65535",
+        "err.port_range": "Port must be between 1 and 65535",
+        "err.invalid_args": "Invalid arguments",
+        "form.edit_title": " Edit Host: {alias} ",
+        "form.add_title": " Add New Host ",
+        "form.alias": "Alias (Host) *",
+        "form.hostname": "HostName *",
+        "form.user": "User",
+        "form.port": "Port",
+        "form.identity": "IdentityFile",
+        "form.desc": "Description",
+        "form.help": "[Tab/↑/↓] Switch field  [Enter] Save  [Esc] Cancel",
+        "del.title": " Confirm Delete ",
+        "del.msg1": 'Delete host "{alias}" ({target})?',
+        "del.msg2": "A backup will be created before saving",
+        "del.cancel": "[ Cancel (n/Esc) ]",
+        "del.confirm": "[ Delete (y) ]",
+        "header.count_all": "{total} hosts",
+        "header.count_filtered": "{shown}/{total} hosts",
+        "header.sort": "Sort: {mode}",
+        "search.prefix": " Search (/): ",
+        "search.clear_hint": "{query}  (Esc to clear)",
+        "search.placeholder": "Press / to filter by alias, host, user, or description",
+        "col.alias": "Alias",
+        "col.target": "Target",
+        "col.last_used": "Last Used",
+        "col.desc": "Description",
+        "empty.none": "No hosts configured. Press [a] to add your first host.",
+        "empty.no_match": "No matching hosts. Press [Esc] to clear search.",
+        "info.key": "Key: {val}",
+        "info.desc": "Desc: {val}",
+        "footer.search": " [Enter] Connect  [↑/↓] Select  [Tab] Done  [Esc] Clear ",
+        "footer.normal": " [↑/↓] Select [Enter] Connect [a] Add [e] Edit [d] Del [/] Search [s] Sort [q] Quit ",
+        "status.sort": "Sort mode: {mode}",
+        "status.added": "Added host: {alias}",
+        "status.add_failed": "Failed to add host: {err}",
+        "status.updated": "Updated host: {alias}",
+        "status.update_failed": "Failed to update host: {err}",
+        "status.deleted": "Deleted host: {alias}",
+        "status.delete_failed": "Failed to delete host: {err}",
+        "cli.desc": "Interactive TUI manager for SSH hosts",
+        "cli.config_help": "Path to SSH config file",
+        "cli.connecting": "Connecting to {alias} ...",
+        "cli.no_ssh": "Error: ssh command not found. Please install an OpenSSH client.",
+    },
 }
+
+
+def detect_lang() -> str:
+    override = os.environ.get("SSHLIST_LANG", "").strip().lower()
+    if override.startswith("zh"):
+        return "zh"
+    if override.startswith("en"):
+        return "en"
+    for var in ("LC_ALL", "LC_MESSAGES", "LANG", "LANGUAGE"):
+        val = os.environ.get(var, "").strip().lower()
+        if val and val not in ("c", "posix"):
+            return "zh" if val.startswith("zh") else "en"
+    return "en"
+
+
+def t(key: str, **kwargs) -> str:
+    lang = detect_lang()
+    template = I18N.get(lang, I18N["en"]).get(key, I18N["en"].get(key, key))
+    return template.format(**kwargs) if kwargs else template
+
+
+def sort_label(mode: str) -> str:
+    return t(f"sort.{mode}")
 
 
 def char_width(ch: str) -> int:
@@ -118,13 +255,13 @@ def format_last_used(ts: Optional[float], now: Optional[float] = None) -> str:
     cur = time.time() if now is None else now
     delta = max(0.0, cur - ts)
     if delta < 60:
-        return "刚刚"
+        return t("time.just_now")
     if delta < 3600:
-        return f"{int(delta // 60)}m前"
+        return t("time.min_ago", n=int(delta // 60))
     if delta < 86400:
-        return f"{int(delta // 3600)}h前"
+        return t("time.hour_ago", n=int(delta // 3600))
     if delta < 30 * 86400:
-        return f"{int(delta // 86400)}d前"
+        return t("time.day_ago", n=int(delta // 86400))
     return datetime.datetime.fromtimestamp(ts).strftime("%Y-%m-%d")
 
 
@@ -403,21 +540,21 @@ class SSHConfigManager:
         desc = desc.replace("\r", "").replace("\n", "").strip()
 
         if not alias:
-            return None, (0, "别名不能为空")
+            return None, (0, t("err.alias_empty"))
         if any(ch.isspace() for ch in alias) or any(ch in alias for ch in "*?!"):
-            return None, (0, "别名不能包含空格或通配符 (* ? !)")
+            return None, (0, t("err.alias_invalid"))
         for host in self.hosts:
             if host.section_index != exclude_section and host.alias == alias:
-                return None, (0, f"别名已存在: {alias}")
+                return None, (0, t("err.alias_exists", alias=alias))
         if not hostname:
-            return None, (1, "主机地址不能为空")
+            return None, (1, t("err.host_empty"))
         if any(ch.isspace() for ch in hostname):
-            return None, (1, "主机地址不能包含空格")
+            return None, (1, t("err.host_space"))
         if not port.isdigit():
-            return None, (3, "端口必须是 1-65535 的数字")
+            return None, (3, t("err.port_nan"))
         port_num = int(port)
         if port_num < 1 or port_num > 65535:
-            return None, (3, "端口范围必须是 1-65535")
+            return None, (3, t("err.port_range"))
 
         return (alias, hostname, user, str(port_num), identity_file, desc), None
 
@@ -488,7 +625,7 @@ class SSHConfigManager:
     ) -> str:
         cleaned, err = self.validate(alias, hostname, user, port, identity_file, desc)
         if err is not None or cleaned is None:
-            raise ValueError(err[1] if err else "参数无效")
+            raise ValueError(err[1] if err else t("err.invalid_args"))
         alias, hostname, user, port, identity_file, desc = cleaned
 
         if self.sections:
@@ -532,7 +669,7 @@ class SSHConfigManager:
             exclude_section=host.section_index,
         )
         if err is not None or cleaned is None:
-            raise ValueError(err[1] if err else "参数无效")
+            raise ValueError(err[1] if err else t("err.invalid_args"))
         alias, hostname, user, port, identity_file, desc = cleaned
 
         sec = self.sections[host.section_index]
@@ -737,14 +874,14 @@ def open_host_form_modal(
     host: Optional[HostEntry] = None,
 ) -> Optional[tuple[str, str, str, str, str, str]]:
     is_edit = host is not None
-    title = f" 编辑服务器: {host.alias} " if host else " 添加新服务器 "
+    title = t("form.edit_title", alias=host.alias) if host else t("form.add_title")
     labels = [
-        "别名 (Host) *",
-        "主机 (HostName) *",
-        "用户 (User)",
-        "端口 (Port)",
-        "密钥 (IdentityFile)",
-        "备注 (Description)",
+        t("form.alias"),
+        t("form.hostname"),
+        t("form.user"),
+        t("form.port"),
+        t("form.identity"),
+        t("form.desc"),
     ]
     values = (
         [
@@ -804,7 +941,7 @@ def open_host_form_modal(
 
         help_row = top + modal_h - 2
         if help_row > top + 1:
-            help_text = "[Tab/↑/↓] 切换字段  [Enter] 保存  [Esc] 取消"
+            help_text = t("form.help")
             safe_addstr(stdscr, help_row, left + 2, pad_to_width(help_text, modal_w - 4), styles["muted"])
 
         try:
@@ -915,7 +1052,7 @@ def open_delete_modal(stdscr, styles: dict[str, int], host: HostEntry) -> bool:
         left = max(0, (max_x - modal_w) // 2)
 
         draw_box(stdscr, top, left, modal_h, modal_w, styles["error"])
-        title = " 删除确认 "
+        title = t("del.title")
         safe_addstr(
             stdscr,
             top,
@@ -924,13 +1061,13 @@ def open_delete_modal(stdscr, styles: dict[str, int], host: HostEntry) -> bool:
             styles["danger"],
         )
 
-        msg1 = f'确认删除服务器 "{host.alias}" ({host.target_display()}) 吗？'
-        msg2 = "修改前会自动备份原配置文件"
+        msg1 = t("del.msg1", alias=host.alias, target=host.target_display())
+        msg2 = t("del.msg2")
         safe_addstr(stdscr, top + 2, left + 3, pad_to_width(msg1, modal_w - 6), curses.A_BOLD)
         safe_addstr(stdscr, top + 3, left + 3, pad_to_width(msg2, modal_w - 6), styles["muted"])
 
-        cancel_btn = "[ 取消 (n/Esc) ]"
-        delete_btn = "[ 确认删除 (y) ]"
+        cancel_btn = t("del.cancel")
+        delete_btn = t("del.confirm")
         btn_row = top + modal_h - 3
         total_btn_w = display_width(cancel_btn) + 4 + display_width(delete_btn)
         btn_x = left + max(2, (modal_w - total_btn_w) // 2)
@@ -1019,11 +1156,11 @@ def run_tui(
         total_count = len(cfg.hosts)
         shown_count = len(visible)
         count_text = (
-            f"共 {total_count} 台"
+            t("header.count_all", total=total_count)
             if not search_query.strip()
-            else f"{shown_count}/{total_count} 台"
+            else t("header.count_filtered", shown=shown_count, total=total_count)
         )
-        sort_text = f"排序: {SORT_LABELS[state.sort_mode]}"
+        sort_text = t("header.sort", mode=sort_label(state.sort_mode))
         left_header = f" sshlist  │  {count_text}  │  {sort_text} "
         right_header = f" {cfg.config_path} "
         rem = max_x - display_width(left_header)
@@ -1033,7 +1170,7 @@ def run_tui(
             header_line = pad_to_width(left_header, max_x)
         safe_addstr(stdscr, 0, 0, header_line, styles["header"])
 
-        search_prefix = " 搜索 (/): "
+        search_prefix = t("search.prefix")
         if search_mode:
             search_avail = max(4, max_x - display_width(search_prefix) - 2)
             vis_q, q_col = visible_slice_for_input(search_query, len(search_query), search_avail)
@@ -1046,7 +1183,7 @@ def run_tui(
                     stdscr,
                     1,
                     display_width(search_prefix),
-                    f"{search_query}  (Esc 清除)",
+                    t("search.clear_hint", query=search_query),
                     styles["accent"],
                 )
             else:
@@ -1054,7 +1191,7 @@ def run_tui(
                     stdscr,
                     1,
                     display_width(search_prefix),
-                    "按 / 输入关键词过滤别名、地址、用户或备注",
+                    t("search.placeholder"),
                     styles["muted"],
                 )
 
@@ -1067,13 +1204,13 @@ def run_tui(
 
         col_line = (
             "  "
-            + pad_to_width("别名", alias_w)
+            + pad_to_width(t("col.alias"), alias_w)
             + "  "
-            + pad_to_width("目标地址", target_w)
+            + pad_to_width(t("col.target"), target_w)
             + "  "
-            + pad_to_width("最近连接", last_w)
+            + pad_to_width(t("col.last_used"), last_w)
             + "  "
-            + pad_to_width("备注", desc_w)
+            + pad_to_width(t("col.desc"), desc_w)
         )
         safe_addstr(stdscr, 2, 0, pad_to_width(col_line, max_x), styles["col_header"])
 
@@ -1087,11 +1224,7 @@ def run_tui(
 
         now = time.time()
         if not visible:
-            empty_msg = (
-                "暂无服务器配置，按 [a] 添加第一台服务器"
-                if total_count == 0
-                else "未找到匹配的服务器，按 [Esc] 清除搜索"
-            )
+            empty_msg = t("empty.none") if total_count == 0 else t("empty.no_match")
             mid_y = list_top + list_height // 2
             mid_x = max(0, (max_x - display_width(empty_msg)) // 2)
             safe_addstr(stdscr, mid_y, mid_x, empty_msg, styles["muted"])
@@ -1126,17 +1259,13 @@ def run_tui(
                 cur_host = visible[selected_idx]
                 info_parts = [f"ssh {cur_host.alias}"]
                 if cur_host.identity_file:
-                    info_parts.append(f"密钥: {cur_host.identity_file}")
+                    info_parts.append(t("info.key", val=cur_host.identity_file))
                 if cur_host.desc:
-                    info_parts.append(f"备注: {cur_host.desc}")
+                    info_parts.append(t("info.desc", val=cur_host.desc))
                 safe_addstr(stdscr, status_row, 1, "  |  ".join(info_parts), styles["muted"])
 
         footer_row = max_y - 1
-        footer_text = (
-            " [Enter] 连接选中  [↑/↓] 选择  [Tab] 完成筛选  [Esc] 清除搜索 "
-            if search_mode
-            else " [↑/↓] 选择  [Enter] 连接  [a] 添加  [e] 编辑  [d] 删除  [/] 搜索  [s] 排序  [q] 退出 "
-        )
+        footer_text = t("footer.search") if search_mode else t("footer.normal")
         safe_addstr(stdscr, footer_row, 0, pad_to_width(footer_text, max_x - 1), styles["footer"])
 
         if search_mode:
@@ -1234,7 +1363,7 @@ def run_tui(
             mode = state.cycle_sort_mode()
             if current_alias:
                 select_alias(current_alias)
-            status_msg = f"排序已切换为: {SORT_LABELS[mode]}"
+            status_msg = t("status.sort", mode=sort_label(mode))
             continue
         if is_enter(ch):
             if visible:
@@ -1247,9 +1376,9 @@ def run_tui(
                     new_alias = cfg.add_host(*res)
                     search_query = ""
                     select_alias(new_alias)
-                    status_msg = f"已添加服务器: {new_alias}"
+                    status_msg = t("status.added", alias=new_alias)
                 except (OSError, ValueError) as exc:
-                    status_msg = f"添加失败: {exc}"
+                    status_msg = t("status.add_failed", err=exc)
                     status_is_error = True
             continue
         if ch in ("e", "E"):
@@ -1263,9 +1392,9 @@ def run_tui(
                     new_alias = cfg.update_host(target, *res)
                     state.rename_alias(old_alias, new_alias)
                     select_alias(new_alias)
-                    status_msg = f"已更新服务器: {new_alias}"
+                    status_msg = t("status.updated", alias=new_alias)
                 except (OSError, ValueError) as exc:
-                    status_msg = f"更新失败: {exc}"
+                    status_msg = t("status.update_failed", err=exc)
                     status_is_error = True
             continue
         if ch in ("d", "D"):
@@ -1277,9 +1406,9 @@ def run_tui(
                     alias = target.alias
                     cfg.delete_host(target)
                     state.remove_alias(alias)
-                    status_msg = f"已删除服务器: {alias}"
+                    status_msg = t("status.deleted", alias=alias)
                 except OSError as exc:
-                    status_msg = f"删除失败: {exc}"
+                    status_msg = t("status.delete_failed", err=exc)
                     status_is_error = True
             continue
 
@@ -1299,9 +1428,9 @@ def default_state_path() -> str:
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="sshlist",
-        description="交互式 SSH 服务器 TUI 列表管理器",
+        description=t("cli.desc"),
     )
-    parser.add_argument("--config", default=default_config_path(), help="SSH 配置文件路径")
+    parser.add_argument("--config", default=default_config_path(), help=t("cli.config_help"))
     parser.add_argument("-v", "--version", action="version", version=f"%(prog)s {VERSION}")
     return parser
 
@@ -1314,7 +1443,10 @@ def main(argv: Optional[list[str]] = None) -> int:
     backup_dir = os.path.join(state.state_dir(), "backups")
     cfg = SSHConfigManager(args.config, backup_dir)
 
-    locale.setlocale(locale.LC_ALL, "")
+    try:
+        locale.setlocale(locale.LC_ALL, "")
+    except locale.Error:
+        pass
     os.environ.setdefault("ESCDELAY", "25")
 
     try:
@@ -1326,7 +1458,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 0
 
     state.record_use(selected_alias)
-    print(f"正在连接 {selected_alias} ...")
+    print(t("cli.connecting", alias=selected_alias))
     sys.stdout.flush()
 
     ssh_cmd = ["ssh"]
@@ -1339,7 +1471,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     try:
         os.execvp("ssh", ssh_cmd)
     except FileNotFoundError:
-        print("错误: 未找到 ssh 命令，请先安装 OpenSSH 客户端", file=sys.stderr)
+        print(t("cli.no_ssh"), file=sys.stderr)
         return 127
     return 0
 
