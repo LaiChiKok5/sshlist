@@ -972,7 +972,6 @@ def run_tui(
     stdscr,
     cfg: SSHConfigManager,
     state: StateManager,
-    initial_query: str = "",
 ) -> Optional[str]:
     if hasattr(curses, "set_escdelay"):
         try:
@@ -988,7 +987,7 @@ def run_tui(
         pass
 
     styles = init_colors()
-    search_query = initial_query
+    search_query = ""
     search_mode = False
     selected_idx = 0
     scroll_offset = 0
@@ -1297,44 +1296,12 @@ def default_state_path() -> str:
     return os.path.join(xdg, "sshlist", "state.json")
 
 
-def print_host_list(cfg: SSHConfigManager, state: StateManager, query: str) -> None:
-    hosts = filter_hosts(state.sort_hosts(cfg.hosts), query)
-    if not hosts:
-        print("暂无服务器配置")
-        return
-    now = time.time()
-    header = (
-        pad_to_width("别名", 18)
-        + "  "
-        + pad_to_width("目标地址", 28)
-        + "  "
-        + pad_to_width("最近连接", 10)
-        + "  备注"
-    )
-    print(header)
-    print("-" * 74)
-    for host in hosts:
-        last_str = format_last_used(state.last_used.get(host.alias), now)
-        line = (
-            pad_to_width(host.alias, 18)
-            + "  "
-            + pad_to_width(host.target_display(), 28)
-            + "  "
-            + pad_to_width(last_str, 10)
-            + "  "
-            + (host.desc or "-")
-        )
-        print(line)
-
-
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="sshlist",
         description="交互式 SSH 服务器 TUI 列表管理器",
     )
-    parser.add_argument("query", nargs="?", default="", help="可选初始搜索关键词")
     parser.add_argument("--config", default=default_config_path(), help="SSH 配置文件路径")
-    parser.add_argument("-l", "--list", action="store_true", help="非交互模式列出服务器")
     parser.add_argument("-v", "--version", action="version", version=f"%(prog)s {VERSION}")
     return parser
 
@@ -1347,15 +1314,11 @@ def main(argv: Optional[list[str]] = None) -> int:
     backup_dir = os.path.join(state.state_dir(), "backups")
     cfg = SSHConfigManager(args.config, backup_dir)
 
-    if args.list:
-        print_host_list(cfg, state, args.query)
-        return 0
-
     locale.setlocale(locale.LC_ALL, "")
     os.environ.setdefault("ESCDELAY", "25")
 
     try:
-        selected_alias = curses.wrapper(run_tui, cfg, state, args.query)
+        selected_alias = curses.wrapper(run_tui, cfg, state)
     except KeyboardInterrupt:
         return 0
 
