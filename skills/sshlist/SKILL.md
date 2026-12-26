@@ -1,7 +1,7 @@
 ---
 name: sshlist
 description: >-
-  Manage local SSH host configs (~/.ssh/config, sshlist descriptions, and recent connection state) and run remote server inspection, command execution, file transfer, and routine operations over OpenSSH. Use when the user asks to list, add, update, or remove SSH hosts or descriptions, or to inspect, troubleshoot, or operate on a remote server by alias, IP, or description (管理 SSH 服务器配置、备注、巡检与远程运维).
+  Manage local SSH host configs (~/.ssh/config, sshlist descriptions, and recent connection state) and run remote server inspection, command execution, file transfer, and routine operations over OpenSSH. Use when the user asks to list, add, update, or remove SSH hosts or descriptions, or to inspect, troubleshoot, or operate on a remote server by alias, IP, or description.
 ---
 
 # sshlist Server Management Skill
