@@ -1,7 +1,7 @@
 ---
 name: sshlist
 description: >-
-  Manage local SSH host configs (~/.ssh/config, sshlist descriptions, and recent connection state) and run remote server inspection, command execution, file transfer, and routine operations over OpenSSH. Use when the user asks to list, add, update, or remove SSH hosts or descriptions, or to inspect, troubleshoot, or operate on a remote server by alias, IP, or description.
+  Manage local SSH host configs (~/.ssh/config, sshlist descriptions, SSH keys in ~/.ssh/keys, and recent connection state) and run remote server inspection, command execution, file transfer, and routine operations over OpenSSH. Use when the user asks to list, add, update, or remove SSH hosts, descriptions, or SSH keys, or to inspect, troubleshoot, or operate on a remote server by alias, IP, or description.
 ---
 
 # sshlist Server Management Skill
@@ -54,7 +54,33 @@ Prefer `sshlist_ctl.py` for editing `~/.ssh/config` so existing `Include`, `Host
   python3 <skill_dir>/scripts/sshlist_ctl.py remove "<alias>" --json
   ```
 
-## 3. Remote Inspection and Operations
+## 3. Manage SSH Keys (List / Generate / Import / Remove)
+
+Keys are stored by default under `~/.ssh/keys/` (`0700` directory, `0600` private key, `0644` `.pub`). Never ask the user to paste private key contents into chat, and never read or output private key files.
+
+- **List local keys** (paths, permissions, key types, fingerprints, and referencing host aliases):
+  ```bash
+  python3 <skill_dir>/scripts/sshlist_ctl.py keys --json
+  ```
+
+- **Generate a new `ed25519` keypair** (returns path, fingerprint, and public key only):
+  ```bash
+  python3 <skill_dir>/scripts/sshlist_ctl.py keygen --name "<key_name>" [--comment "<comment>"] --json
+  ```
+
+- **Import a local private key file** (validates with `ssh-keygen`, writes `0600` copy to `~/.ssh/keys/<key_name>`, and derives `.pub` without printing private key contents):
+  ```bash
+  python3 <skill_dir>/scripts/sshlist_ctl.py key-import --name "<key_name>" --from "<local_file_path>" --json
+  ```
+  If the user only copied the private key to their clipboard, instruct them to run `sshlist key import <key_name>` in their local terminal (reads clipboard or stdin directly without exposing the key in chat), then bind `~/.ssh/keys/<key_name>` with `add` / `update --identity-file`.
+
+- **Remove a key**:
+  First confirm with the user and check `used_by` via `keys --json` to ensure no other host relies on it, then run:
+  ```bash
+  python3 <skill_dir>/scripts/sshlist_ctl.py key-remove "<key_name>" --json
+  ```
+
+## 4. Remote Inspection and Operations
 
 - **Read-only health inspection** (collects hostname, OS, kernel, uptime/load, CPU/memory/disk, Docker containers, and failed systemd units, and records recent usage):
   ```bash
@@ -70,7 +96,7 @@ Prefer `sshlist_ctl.py` for editing `~/.ssh/config` so existing `Include`, `Host
 - **File transfer and port checks**:
   Use the confirmed `<alias>` with `scp` or `rsync -e ssh`, confirming the remote target path before writing; for port forwarding checks, inspect `get "<alias>" --json` and active local/remote listeners first.
 
-## 4. Safety Boundaries and Error Handling
+## 5. Safety Boundaries and Error Handling
 
 - **Never read or output private key contents**: Do not inspect `~/.ssh/id_*`, `*.pem`, or other private key files. Only pass or configure `IdentityFile` paths and let OpenSSH load credentials directly.
 - **Require confirmation for high-risk actions**: Before deleting host configs or SSH keys, removing remote files, rebooting hosts or core services, or modifying firewall rules / `sshd_config`, explain the target host and impact and wait for user confirmation.
